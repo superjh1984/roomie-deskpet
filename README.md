@@ -2,6 +2,8 @@
 
 把多人合影里的每个人变成会在 macOS 桌面上爬行的互动桌宠。点击人物后，他会切换到正面跪姿，并通过气泡与系统语音回应。
 
+[在线产品预览](https://crawlmate-studio.luoji2026.chatgpt.site)（当前仅站点所有者可访问，默认运行演示模式）
+
 ![CrawlMate social card](public/og.png)
 
 ## 仓库内容

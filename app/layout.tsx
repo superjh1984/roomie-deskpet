@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://crawlmate.example"),
+  metadataBase: new URL(
+    "https://crawlmate-studio.luoji2026.chatgpt.site",
+  ),
   title: {
     default: "CrawlMate 爬友制造局",
     template: "%s · CrawlMate",
