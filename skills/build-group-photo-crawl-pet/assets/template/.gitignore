@@ -1,0 +1,7 @@
+.build/
+dist/
+.DS_Store
+private-source/
+generated-source/
+*.zip
+*.dmg

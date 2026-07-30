@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://crawlmate.example"),
+  title: {
+    default: "CrawlMate 爬友制造局",
+    template: "%s · CrawlMate",
+  },
+  description:
+    "把合影里的人变成会在 macOS 桌面上爬行的互动桌宠。",
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+  },
+  openGraph: {
+    title: "CrawlMate 爬友制造局",
+    description: "把那张合影，放出来爬。",
+    images: ["/og.png"],
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="zh-CN">
+      <body>{children}</body>
+    </html>
+  );
+}

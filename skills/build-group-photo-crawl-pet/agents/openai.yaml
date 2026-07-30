@@ -1,0 +1,4 @@
+interface:
+  display_name: "合影爬行桌宠生成器"
+  short_description: "把多人合影制作为可运行、可交互的 macOS 爬行桌宠"
+  default_prompt: "Use $build-group-photo-crawl-pet to turn a consented group photo into a private macOS crawling desktop-pet app."

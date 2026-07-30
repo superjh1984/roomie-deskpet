@@ -1,0 +1,105 @@
+# CrawlMate · 爬友制造局
+
+把多人合影里的每个人变成会在 macOS 桌面上爬行的互动桌宠。点击人物后，他会切换到正面跪姿，并通过气泡与系统语音回应。
+
+![CrawlMate social card](public/og.png)
+
+## 仓库内容
+
+- `app/`：上传、生成、浏览器预览与素材包下载网站
+- `skills/build-group-photo-crawl-pet/`：可安装的 Codex Skill
+- `skills/.../assets/template/`：Swift + AppKit 原生 macOS 桌宠引擎
+- `skills/.../scripts/`：项目创建、占位素材、透明图处理与验证脚本
+
+本仓库只发布通用代码、文档和虚构占位素材，不包含任何私人合影、真人生成素材或个性化 `.app`。
+
+## 网站本地运行
+
+需要 Node.js `>=22.13.0`。
+
+```bash
+npm install
+npm run dev
+```
+
+不设置 API 密钥时，网站以演示模式运行；上传、桌面交互和完整产品流程仍可体验，但不会生成或下载真人素材。
+
+要启用真实生成，请仅在服务端环境设置：
+
+```bash
+OPENAI_API_KEY=your_server_side_key
+```
+
+可选：
+
+```bash
+OPENAI_IMAGE_MODEL=gpt-image-1.5
+```
+
+API 密钥不会发送到浏览器。上传文件只在当前生成请求中临时处理，CrawlMate 不将原图写入数据库或对象存储。图像会由配置的模型供应商按其服务条款处理。
+
+## 安装 Skill
+
+把 Skill 复制到个人 Codex 技能目录：
+
+```bash
+cp -R skills/build-group-photo-crawl-pet \
+  "${CODEX_HOME:-$HOME/.codex}/skills/"
+```
+
+之后在 Codex 中调用：
+
+```text
+$build-group-photo-crawl-pet
+```
+
+Skill 会指导你：
+
+1. 从已获授权的合影创建干净项目；
+2. 为每个人准备两帧爬行和一帧正面跪姿；
+3. 去除背景并验证透明边缘；
+4. 构建和检查 Universal 2 macOS 应用；
+5. 把私人素材与公开代码彻底分开。
+
+## 从网站素材包构建 macOS 应用
+
+网站生成的 ZIP 包含透明 PNG 和 `pet_manifest.json`，不包含原始合影。
+
+```bash
+python3 skills/build-group-photo-crawl-pet/scripts/create_project.py \
+  --target ./CrawlMateApp \
+  --app-name "舍友爬爬乐" \
+  --bundle-id com.example.crawlmate
+```
+
+用 ZIP 中的 `Assets` 目录替换新项目里的
+`Sources/PhotoCrawlPet/Assets`，然后执行：
+
+```bash
+./CrawlMateApp/scripts/build_app.sh
+./CrawlMateApp/scripts/check_demo.sh
+```
+
+完整说明见 [Skill 文档](skills/build-group-photo-crawl-pet/SKILL.md)。
+
+## 验证
+
+```bash
+npm run lint
+npm test
+```
+
+Skill 可用自带占位素材完成无需私人照片的端到端构建验证。
+
+## 隐私与安全
+
+- 仅处理已获得所有出镜者明确授权的照片。
+- 不要将真人素材用于骚扰、冒充、公开传播或商业用途。
+- 不要把上传原图、生成 PNG、个性化 `.app`、证书或本地配置提交到公开仓库。
+- 公开发布前请运行仓库级敏感信息与媒体文件审计。
+
+更多边界见 [隐私与发布说明](skills/build-group-photo-crawl-pet/references/privacy-and-release.md)。
+
+## 开源许可
+
+[Apache License 2.0](LICENSE)
