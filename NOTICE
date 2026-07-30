@@ -7,7 +7,7 @@ reactions, and a privacy-first group-photo workflow.
 
 This product does not grant rights to any uploaded photograph or likeness.
 
-The AI-generated demonstration images under public/case-study are separately
-authorized display materials. They are excluded from the Apache License 2.0
-covering this repository's code and generic templates. See
-public/case-study/NOTICE.md.
+The AI-generated demonstration images under public/case-study and the edited
+screen recording under docs/demo are separately authorized display materials.
+They are excluded from the Apache License 2.0 covering this repository's code
+and generic templates. See public/case-study/NOTICE.md and docs/demo/NOTICE.md.

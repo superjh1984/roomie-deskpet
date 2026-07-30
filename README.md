@@ -6,9 +6,26 @@
 
 ![舍友桌宠案例预览](public/og.png)
 
+## Demo
+
+macOS 应用仍叫 **舍友爬爬乐**。下面的公开演示使用 AI 生成角色，展示桌面爬行、单击跪姿和四人集合效果。
+
+[![舍友爬爬乐 macOS 桌宠演示](docs/demo/roomie-deskpet-demo.gif)](docs/demo/roomie-deskpet-demo.mp4)
+
+点击动图可查看带声音的高清 MP4。公开版已移除录屏开头出现的本机用户名、下载目录和无关文件名。
+
+### 宣传图
+
+| 中文版 | English edition |
+| --- | --- |
+| ![舍友爬爬乐中文宣传图](docs/demo/roomie-deskpet-promo-zh.png) | ![Roomie DeskPet English promotional artwork](docs/demo/roomie-deskpet-promo-en.png) |
+
+英文版使用 ImageGen 参考中文版重新生成，保留四位 AI 角色、桌面场景和手账拼贴构图，并把画面文字完整本地化为英文。
+
 ## 仓库内容
 
 - `app/`：上传、生成、浏览器预览与素材包下载网站
+- `docs/demo/`：适合 GitHub 展示的压缩录屏与动图预览
 - `skills/build-group-photo-crawl-pet/`：可安装的 Codex Skill
 - `skills/.../assets/template/`：Swift + AppKit 原生 macOS 桌宠引擎
 - `skills/.../scripts/`：项目创建、占位素材、透明图处理与验证脚本
@@ -71,7 +88,7 @@ Skill 会指导你：
 ```bash
 python3 skills/build-group-photo-crawl-pet/scripts/create_project.py \
   --target ./RoomieDeskPetApp \
-  --app-name "舍友桌宠" \
+  --app-name "舍友爬爬乐" \
   --bundle-id com.example.roomiedeskpet
 ```
 
@@ -105,4 +122,4 @@ Skill 可用自带占位素材完成无需私人照片的端到端构建验证�
 
 ## 开源许可
 
-[Apache License 2.0](LICENSE) 仅覆盖代码和通用模板；案例图片的独立说明见 [Case study asset notice](public/case-study/NOTICE.md)。
+[Apache License 2.0](LICENSE) 仅覆盖代码和通用模板；案例图片与演示录屏的独立说明分别见 [Case study asset notice](public/case-study/NOTICE.md) 和 [Demo media notice](docs/demo/NOTICE.md)。
