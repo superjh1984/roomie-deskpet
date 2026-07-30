@@ -22,14 +22,16 @@ async function render(path = "/") {
   );
 }
 
-test("server-renders the CrawlMate workbench", async () => {
+test("server-renders the Roomie DeskPet workbench", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>CrawlMate 爬友制造局 · CrawlMate<\/title>/i);
+  assert.match(html, /<title>舍友桌宠｜把那张合影放出来爬<\/title>/i);
   assert.match(html, /把那张合影/);
+  assert.match(html, /真实案例/);
+  assert.match(html, /合影 <i>→<\/i> 动作 <i>→<\/i> 桌面/);
   assert.match(html, /桌宠制作台/);
   assert.match(html, /隐私边界/);
   assert.match(html, /原图不落盘/);

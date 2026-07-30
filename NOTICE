@@ -1,8 +1,13 @@
-CrawlMate
-Copyright 2026 CrawlMate contributors
+Roomie DeskPet / 舍友桌宠
+Copyright 2026 Roomie DeskPet contributors
 
 The native desktop-pet engine is derived from the generic Desktop Pet Engine
 template and has been modified for multi-person crawling sprites, click-to-kneel
 reactions, and a privacy-first group-photo workflow.
 
 This product does not grant rights to any uploaded photograph or likeness.
+
+The AI-generated demonstration images under public/case-study are separately
+authorized display materials. They are excluded from the Apache License 2.0
+covering this repository's code and generic templates. See
+public/case-study/NOTICE.md.

@@ -1,10 +1,10 @@
-# CrawlMate · 爬友制造局
+# 舍友桌宠 · Roomie DeskPet
 
 把多人合影里的每个人变成会在 macOS 桌面上爬行的互动桌宠。点击人物后，他会切换到正面跪姿，并通过气泡与系统语音回应。
 
 [在线产品预览](https://crawlmate-studio.luoji2026.chatgpt.site)（当前仅站点所有者可访问，默认运行演示模式）
 
-![CrawlMate social card](public/og.png)
+![舍友桌宠案例预览](public/og.png)
 
 ## 仓库内容
 
@@ -12,8 +12,9 @@
 - `skills/build-group-photo-crawl-pet/`：可安装的 Codex Skill
 - `skills/.../assets/template/`：Swift + AppKit 原生 macOS 桌宠引擎
 - `skills/.../scripts/`：项目创建、占位素材、透明图处理与验证脚本
+- `public/case-study/`：已单独授权公开展示的 AI 生成案例素材
 
-本仓库只发布通用代码、文档和虚构占位素材，不包含任何私人合影、真人生成素材或个性化 `.app`。
+代码与 macOS 模板保持通用。`public/case-study/` 中的合影、过程图和桌面效果为项目所有者提供并授权公开展示的 AI 生成案例，不代表真实人物，且不包含在 Apache-2.0 代码许可中。
 
 ## 网站本地运行
 
@@ -38,7 +39,7 @@ OPENAI_API_KEY=your_server_side_key
 OPENAI_IMAGE_MODEL=gpt-image-1.5
 ```
 
-API 密钥不会发送到浏览器。上传文件只在当前生成请求中临时处理，CrawlMate 不将原图写入数据库或对象存储。图像会由配置的模型供应商按其服务条款处理。
+API 密钥不会发送到浏览器。上传文件只在当前生成请求中临时处理，舍友桌宠不将原图写入数据库或对象存储。图像会由配置的模型供应商按其服务条款处理。
 
 ## 安装 Skill
 
@@ -69,17 +70,17 @@ Skill 会指导你：
 
 ```bash
 python3 skills/build-group-photo-crawl-pet/scripts/create_project.py \
-  --target ./CrawlMateApp \
-  --app-name "舍友爬爬乐" \
-  --bundle-id com.example.crawlmate
+  --target ./RoomieDeskPetApp \
+  --app-name "舍友桌宠" \
+  --bundle-id com.example.roomiedeskpet
 ```
 
 用 ZIP 中的 `Assets` 目录替换新项目里的
 `Sources/PhotoCrawlPet/Assets`，然后执行：
 
 ```bash
-./CrawlMateApp/scripts/build_app.sh
-./CrawlMateApp/scripts/check_demo.sh
+./RoomieDeskPetApp/scripts/build_app.sh
+./RoomieDeskPetApp/scripts/check_demo.sh
 ```
 
 完整说明见 [Skill 文档](skills/build-group-photo-crawl-pet/SKILL.md)。
@@ -97,11 +98,11 @@ Skill 可用自带占位素材完成无需私人照片的端到端构建验证�
 
 - 仅处理已获得所有出镜者明确授权的照片。
 - 不要将真人素材用于骚扰、冒充、公开传播或商业用途。
-- 不要把上传原图、生成 PNG、个性化 `.app`、证书或本地配置提交到公开仓库。
+- 默认不要把上传原图、生成 PNG、个性化 `.app`、证书或本地配置提交到公开仓库；确需公开的案例必须取得单独授权并附素材许可说明。
 - 公开发布前请运行仓库级敏感信息与媒体文件审计。
 
 更多边界见 [隐私与发布说明](skills/build-group-photo-crawl-pet/references/privacy-and-release.md)。
 
 ## 开源许可
 
-[Apache License 2.0](LICENSE)
+[Apache License 2.0](LICENSE) 仅覆盖代码和通用模板；案例图片的独立说明见 [Case study asset notice](public/case-study/NOTICE.md)。

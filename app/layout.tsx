@@ -6,17 +6,17 @@ export const metadata: Metadata = {
     "https://crawlmate-studio.luoji2026.chatgpt.site",
   ),
   title: {
-    default: "CrawlMate 爬友制造局",
-    template: "%s · CrawlMate",
+    default: "舍友桌宠｜把那张合影放出来爬",
+    template: "%s · 舍友桌宠",
   },
   description:
-    "把合影里的人变成会在 macOS 桌面上爬行的互动桌宠。",
+    "舍友桌宠（Roomie DeskPet）：把合影里的人变成会在 macOS 桌面上爬行的互动桌宠。",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
   },
   openGraph: {
-    title: "CrawlMate 爬友制造局",
+    title: "舍友桌宠 · Roomie DeskPet",
     description: "把那张合影，放出来爬。",
     images: ["/og.png"],
   },

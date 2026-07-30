@@ -80,46 +80,12 @@ function Icon({
   );
 }
 
-function DemoPet({
-  index,
-  photo,
-  kneeling,
-  onClick,
-}: {
-  index: number;
-  photo: string | null;
-  kneeling: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      aria-label={`点击第 ${index + 1} 个桌宠`}
-      className={`demo-pet pet-${index + 1} ${kneeling ? "is-kneeling" : ""}`}
-      onClick={onClick}
-      type="button"
-    >
-      <span
-        className="demo-head"
-        style={photo ? { backgroundImage: `url("${photo}")` } : undefined}
-      />
-      <span className="demo-torso" />
-      <span className="demo-arm demo-arm-a" />
-      <span className="demo-arm demo-arm-b" />
-      <span className="demo-leg demo-leg-a" />
-      <span className="demo-leg demo-leg-b" />
-      {kneeling && <span className="speech-pop">爸</span>}
-    </button>
-  );
-}
-
 function AppPreview({
   peopleCount,
-  photoUrl,
   generated,
   reactionText,
 }: {
   peopleCount: number;
-  photoUrl: string | null;
   generated: Generation[];
   reactionText: string;
 }) {
@@ -140,7 +106,7 @@ function AppPreview({
         <span className="traffic traffic-red" />
         <span className="traffic traffic-yellow" />
         <span className="traffic traffic-green" />
-        <span className="desktop-title">桌面预览 · 点击任意人物</span>
+        <span className="desktop-title">真实案例预览 · 点击任意人物</span>
         <span className="live-pill">
           <span /> LIVE
         </span>
@@ -177,18 +143,9 @@ function AppPreview({
             (item) =>
               item.personIndex === personIndex && item.pose === pose,
           );
-
-          if (!result) {
-            return (
-              <DemoPet
-                index={index}
-                key={index}
-                kneeling={isKneeling}
-                onClick={() => toggle(index)}
-                photo={photoUrl}
-              />
-            );
-          }
+          const imageSource = result
+            ? `data:${result.mimeType};base64,${result.image}`
+            : `/case-study/sprites/person${personIndex}-${pose}.png`;
 
           return (
             <button
@@ -201,7 +158,7 @@ function AppPreview({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 alt={`第 ${personIndex} 个桌宠的 ${pose} 动作`}
-                src={`data:${result.mimeType};base64,${result.image}`}
+                src={imageSource}
               />
               {isKneeling && (
                 <span className="speech-pop">{reactionText || "爸"}</span>
@@ -415,7 +372,7 @@ export function Studio() {
     );
     zip.file(
       "README.md",
-      `# CrawlMate 生成素材包
+      `# 舍友桌宠生成素材包
 
 本包只包含生成后的透明 PNG 与桌宠清单，不包含原始合影。
 
@@ -433,7 +390,7 @@ export function Studio() {
     const blob = await zip.generateAsync({ type: "blob" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    link.download = "crawlmate-assets.zip";
+    link.download = "roomie-deskpet-assets.zip";
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
@@ -441,18 +398,19 @@ export function Studio() {
   return (
     <main>
       <nav className="nav">
-        <a className="brand" href="#top" aria-label="CrawlMate 首页">
+        <a className="brand" href="#top" aria-label="舍友桌宠首页">
           <span className="brand-mark">
             <i />
             <i />
             <i />
           </span>
           <span>
-            CrawlMate
-            <small>爬友制造局</small>
+            舍友桌宠
+            <small>ROOMIE DESKPET</small>
           </span>
         </a>
         <div className="nav-links">
+          <a href="#case">真实案例</a>
           <a href="#studio">开始制作</a>
           <a href="#how">怎么实现</a>
           <a href="#privacy">隐私边界</a>
@@ -488,7 +446,7 @@ export function Studio() {
           </div>
         </div>
         <div className="hero-sticker" aria-hidden="true">
-          <span className="sticker-label">ROOMMATES.exe</span>
+          <span className="sticker-label">ROOMIE-DESKPET.app</span>
           <div className="crawl-diagram">
             <i className="diagram-head" />
             <i className="diagram-body" />
@@ -505,10 +463,67 @@ export function Studio() {
         </div>
       </section>
 
+      <section className="case-section" id="case">
+        <div className="case-heading">
+          <div>
+            <span className="case-badge">真实案例 / CASE 001</span>
+            <h2>一张合影，最后真的爬上桌面。</h2>
+          </div>
+          <p>
+            从人物身份锁定、动作生成到透明桌宠，完整展示同一套素材的变化。
+            本案例人物与素材均为 AI 生成，并经项目所有者授权公开展示。
+          </p>
+        </div>
+        <div className="case-grid">
+          <article className="case-card">
+            <div className="case-media">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                alt="四位 AI 生成人物在大学走廊里的合影"
+                src="/case-study/group-photo.webp"
+              />
+            </div>
+            <div className="case-meta">
+              <span>01 / 合影</span>
+              <p>四人合影，按左到右锁定人物身份。</p>
+            </div>
+          </article>
+          <article className="case-card case-card-process">
+            <div className="case-media">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                alt="人物爬行动作在洋红背景上的生成过程"
+                src="/case-study/process-sheet.webp"
+              />
+            </div>
+            <div className="case-meta">
+              <span>02 / 过程</span>
+              <p>生成两帧爬行动作，再去除洋红背景。</p>
+            </div>
+          </article>
+          <article className="case-card case-card-effect">
+            <div className="case-media">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                alt="四个人物在 macOS 桌面爬行，其中一人跪下说爸"
+                src="/case-study/desktop-effect.webp"
+              />
+            </div>
+            <div className="case-meta">
+              <span>03 / 效果</span>
+              <p>透明人物在桌面爬行；点击后正面跪姿回应。</p>
+            </div>
+          </article>
+        </div>
+        <p className="case-route" aria-label="案例流程">
+          合影 <i>→</i> 动作 <i>→</i> 桌面
+        </p>
+      </section>
+
       <section className="studio-section" id="studio">
         <div className="section-heading">
           <div>
-            <span className="step-index">01 / WORKBENCH</span>
+            <span className="step-index">02 / WORKBENCH</span>
             <h2>桌宠制作台</h2>
           </div>
           <p>
@@ -678,7 +693,6 @@ export function Studio() {
             <AppPreview
               generated={generated}
               peopleCount={peopleCount}
-              photoUrl={photoUrl}
               reactionText={reactionText}
             />
             <div className="preview-footer">
@@ -702,7 +716,7 @@ export function Studio() {
 
       <section className="how-section" id="how">
         <div className="how-intro">
-          <span className="step-index">02 / UNDER THE HOOD</span>
+          <span className="step-index">03 / UNDER THE HOOD</span>
           <h2>
             不是把照片
             <br />
@@ -747,13 +761,13 @@ export function Studio() {
             <Icon name="shield" size={30} />
           </span>
           <div>
-            <span className="step-index">03 / HOUSE RULES</span>
+            <span className="step-index">04 / HOUSE RULES</span>
             <h2>合影可以玩，边界不能爬过去。</h2>
           </div>
           <ul>
             <li>必须获得照片中所有人的明确授权</li>
             <li>上传文件仅在当前生成请求中临时处理</li>
-            <li>公开仓库只包含代码、模板和虚构占位素材</li>
+            <li>公开案例必须取得单独授权，并注明素材许可边界</li>
             <li>请勿把人物素材用于骚扰、冒充或公开传播</li>
           </ul>
         </div>
@@ -778,8 +792,8 @@ export function Studio() {
             <i />
           </span>
           <span>
-            CrawlMate
-            <small>爬友制造局</small>
+            舍友桌宠
+            <small>ROOMIE DESKPET</small>
           </span>
         </a>
         <p>开源实验产品 · 别让朋友知道是我做的</p>

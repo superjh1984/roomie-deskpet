@@ -157,7 +157,7 @@ export async function POST(request: Request) {
       ? "该照片或描述未通过安全检查。请更换照片，或删除带有攻击性的描述。"
       : payload?.error?.message || "生成失败，请稍后重试。";
 
-    console.error("CrawlMate image generation failed", {
+    console.error("Roomie DeskPet image generation failed", {
       status: upstream.status,
       requestId,
       code: payload?.error?.code,
