@@ -1,12 +1,12 @@
 # 舍友桌宠 · Roomie DeskPet
 
+**简体中文** | [English](README_EN.md)
+
 把多人合影里的每个人变成会在 macOS 桌面上爬行的互动桌宠。点击人物后，他会切换到正面跪姿，并通过气泡与系统语音回应。
 
-[在线产品预览](https://crawlmate-studio.luoji2026.chatgpt.site)（当前仅站点所有者可访问，默认运行演示模式）
+![舍友爬爬乐：从合影到 macOS 桌宠](public/og.png)
 
-![舍友桌宠案例预览](public/og.png)
-
-## Demo
+## 演示
 
 macOS 应用仍叫 **舍友爬爬乐**。下面的公开演示使用 AI 生成角色，展示桌面爬行、单击跪姿和四人集合效果。
 
@@ -16,11 +16,7 @@ macOS 应用仍叫 **舍友爬爬乐**。下面的公开演示使用 AI 生成�
 
 ### 宣传图
 
-| 中文版 | English edition |
-| --- | --- |
-| ![舍友爬爬乐中文宣传图](docs/demo/roomie-deskpet-promo-zh.png) | ![Roomie DeskPet English promotional artwork](docs/demo/roomie-deskpet-promo-en.png) |
-
-英文版使用 ImageGen 参考中文版重新生成，保留四位 AI 角色、桌面场景和手账拼贴构图，并把画面文字完整本地化为英文。
+![舍友爬爬乐中文宣传图](docs/demo/roomie-deskpet-promo-zh.png)
 
 ## 仓库内容
 
@@ -122,4 +118,4 @@ Skill 可用自带占位素材完成无需私人照片的端到端构建验证�
 
 ## 开源许可
 
-[Apache License 2.0](LICENSE) 仅覆盖代码和通用模板；案例图片与演示录屏的独立说明分别见 [Case study asset notice](public/case-study/NOTICE.md) 和 [Demo media notice](docs/demo/NOTICE.md)。
+[Apache License 2.0](LICENSE) 仅覆盖代码和通用模板；README 主视觉、案例图片与演示录屏不在代码许可范围内，相关说明见 [NOTICE](NOTICE)、[Case study asset notice](public/case-study/NOTICE.md) 和 [Demo media notice](docs/demo/NOTICE.md)。
